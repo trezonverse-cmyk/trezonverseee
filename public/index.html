@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trezonverse | Digital Solutions Agency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* === CSS VARIABLES - COLOR SCHEME FROM IMAGE === */
+        :root {
+            /* Color scheme from the image (dark blue/purple theme) */
+            --primary-bg: #0a0a0f;
+            --secondary-bg: #141420;
+            --card-bg: rgba(20, 20, 32, 0.8);
+            --accent-blue: #3a7bd5;
+            --accent-purple: #8a2be2;
+            --accent-cyan: #00d2ff;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0c0;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            
+            /* Typography */
+            --font-primary: 'Inter', sans-serif;
+            
+            /* Spacing */
+            --section-padding: 5rem 5%;
+            --mobile-padding: 3rem 5%;
+        }
+
+        /* === BASE STYLES === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* === MOBILE NAVIGATION === */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            padding: 1rem 5%;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo .accent {
+            color: var(--accent-cyan);
+        }
+
+        .mobile-menu-btn {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-cyan));
+            border-radius: 2px;
+            transition: 0.3s ease;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            background: rgba(20, 20, 32, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 2rem 5%;
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+            z-index: 999;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.8rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .mobile-menu a:hover {
+            background: var(--glass-bg);
+            transform: translateX(10px);
+        }
+
+        /* Desktop Navigation */
+        .desktop-nav {
+            display: none;
+        }
+
+        /* === HERO SECTION === */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 5% 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--text-primary), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .trezonverse {
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            display: block;
+            font-size: clamp(3rem, 8vw, 5rem);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        /* === ALL SECTIONS WITH HORIZONTAL SCROLL === */
+        .scroll-section {
+            padding: var(--mobile-padding);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Scroll Container for ALL sections */
+        .scroll-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .horizontal-scroll {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1rem 0;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            -webkit-overflow-scrolling: touch;
+            cursor: grab;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Services Cards */
+        .service-card {
+            flex: 0 0 auto;
+            width: 280px;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            scroll-snap-align: start;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-cyan));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(58, 123, 213, 0.15);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Team Cards */
+        .team-card {
+            flex: 0 0 auto;
+            width: 280px;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            scroll-snap-align: start;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(58, 123, 213, 0.15);
+        }
+
+        .member-image {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+
+        .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-cyan)) border-box;
+            padding: 2px;
+        }
+
+        .member-image .placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .member-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-role {
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .member-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(58, 123, 213, 0.1);
+            color: var(--accent-blue);
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(58, 123, 213, 0.3);
+        }
+
+        .member-social {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+        }
+
+        .social-link.github:hover {
+            background: #333;
+            border-color: #333;
+        }
+
+        .social-link.linkedin:hover {
+            background: #0077b5;
+            border-color: #0077b5;
+        }
+
+        .social-link.portfolio:hover {
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            border-color: transparent;
+        }
+
+        /* Founder Cards */
+        .founder-card {
+            flex: 0 0 auto;
+            width: 300px;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            scroll-snap-align: start;
+        }
+
+        .founder-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(45deg, var(--accent-purple), var(--accent-cyan));
+        }
+
+        .founder-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Scroll indicators */
+        .scroll-hint {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 0;
+        }
+
+        .scroll-hint i {
+            color: var(--accent-cyan);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(0);
+            }
+            40% {
+                transform: translateX(5px);
+            }
+            60% {
+                transform: translateX(3px);
+            }
+        }
+
+        /* Horizontal scroll indicator dots */
+        .scroll-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .scroll-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .scroll-dot.active {
+            background: var(--accent-cyan);
+            transform: scale(1.2);
+        }
+
+        /* === CONTACT SECTION === */
+        .contact-section {
+            padding: var(--mobile-padding);
+            background: var(--secondary-bg);
+            border-radius: 30px 30px 0 0;
+            margin-top: 4rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.1);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-cyan));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        /* === FOOTER === */
+        .footer {
+            background: var(--primary-bg);
+            padding: 3rem 5% 2rem;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .footer-copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 6rem 5% 3rem;
+            }
+            
+            .service-card,
+            .team-card,
+            .founder-card {
+                width: 260px;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .mobile-nav {
+                display: none;
+            }
+            
+            .desktop-nav {
+                display: flex;
+                position: fixed;
+                top: 0;
+                width: 100%;
+                background: rgba(10, 10, 15, 0.98);
+                backdrop-filter: blur(20px);
+                border-bottom: 1px solid var(--glass-border);
+                z-index: 1000;
+                padding: 1rem 5%;
+            }
+            
+            .nav-content {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                width: 100%;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+            
+            .desktop-menu {
+                display: flex;
+                gap: 2rem;
+            }
+            
+            .desktop-menu a {
+                color: var(--text-primary);
+                text-decoration: none;
+                font-weight: 500;
+                padding: 0.5rem 1rem;
+                border-radius: 8px;
+                transition: all 0.3s ease;
+            }
+            
+            .desktop-menu a:hover {
+                background: var(--glass-bg);
+            }
+            
+            /* Desktop layout - grid instead of horizontal scroll */
+            .horizontal-scroll {
+                overflow-x: visible;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 2rem;
+            }
+            
+            .service-card,
+            .team-card,
+            .founder-card {
+                width: 300px;
+            }
+            
+            /* Specific adjustments for services */
+            #services-scroll {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 2rem;
+            }
+            
+            #founders-scroll {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 2rem;
+                justify-content: center;
+            }
+            
+            /* Hide scroll hints on desktop */
+            .scroll-hint {
+                display: none;
+            }
+            
+            .scroll-indicator {
+                display: none;
+            }
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        /* === UTILITY CLASSES === */
+        .hidden {
+            display: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mb-3 { margin-bottom: 3rem; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-3 { margin-top: 3rem; }
+    </style>
+</head>
+<body>
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav">
+        <div class="nav-container">
+            <div class="logo">TREZON<span class="accent">VERSE</span></div>
+            <div class="mobile-menu-btn" id="menuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#founders">Visionaries</a>
+            <a href="#web-dev">Web Development</a>
+            <a href="#data-analysis">Data Analysis</a>
+            <a href="#video-editing">Video Editing</a>
+            <a href="#graphic-design">Graphic Design</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+        <div class="nav-content">
+            <div class="logo">TREZON<span class="accent">VERSE</span></div>
+            <div class="desktop-menu">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#founders">Web dev</a>
+                <a href="#web-dev">Marketing</a>
+                <a href="#data-analysis">Data Analysis</a>
+                <a href="#video-editing">Video Editing</a>
+                <a href="#graphic-design">Graphic Design</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">Digital Solutions Agency</div>
+            <h1 class="hero-title">
+                Welcome to<br>
+                <span class="trezonverse">TREZONVERSE</span>
+            </h1>
+            <p class="hero-subtitle">
+                Where innovation meets digital excellence. We transform your vision into reality with cutting-edge solutions across multiple domains.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="scroll-section">
+        <h2 class="section-title">Our Services</h2>
+        <div class="scroll-container">
+            <div class="horizontal-scroll" id="services-scroll">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>Modern websites & web applications with responsive design and cutting-edge technology</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Data Analysis</h3>
+                    <p>Insights & business intelligence with data visualization and predictive analytics</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Video Editing</h3>
+                    <p>Professional video production, motion graphics, and post-production services</p>
+                </div>
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Graphic Design</h3>
+                    <p>Visual branding, UI/UX design, and creative marketing materials</p>
+                </div>
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Marketing </h3>
+                    <p>produce powerful marketing videos to elevate your brand.</p>
+                </div>
+            </div>
+            <div class="scroll-hint">
+                <i class="fas fa-arrow-right"></i>
+                <span>Swipe to see more services</span>
+            </div>
+            <div class="scroll-indicator" id="services-indicator">
+                <div class="scroll-dot active"></div>
+                <div class="scroll-dot"></div>
+                <div class="scroll-dot"></div>
+                <div class="scroll-dot"></div>
+                <div class="scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web development Section -->
+    <section id="founders" class="scroll-section">
+        <h2 class="section-title">WEB Development</h2>
+        <p class="section-subtitle">Crafting digital experiences that captivate</p>
+        <div class="scroll-container">
+            <div class="horizontal-scroll" id="founders-scroll">
+                <!-- member  1 -->
+                <div class="founder-card">
+                 
+                    <div class="member-image">
+                        <img src="anuj.jpg" alt="Ratnesh Pandey">
+                    </div>
+                    <h3 class="member-name">Anuj shrivastava</h3>
+                    <div class="member-role">Full Stack Developer</div>
+                    <div class="member-skills">
+                         <span class="skill-tag">Html,Css,Js</span>
+                        <span class="skill-tag">React.js</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Express.js</span>
+                         <span class="skill-tag">MongoDB</span>
+                           <span class="skill-tag">Mysql</span>
+
+
+                    </div>
+                    <div class="member-social">
+                        <a href="#" class="social-link portfolio"><i class="fas fa-user"></i></a>
+                        <a href="https://www.linkedin.com/in/anujshrivastava1?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-link linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/AnujShrivastava01" class="social-link github"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <!-- member 2 -->
+                <div class="founder-card">
+                  
+                    <div class="member-image">
+                        <img src="riya.jpg" alt="Aryan Gupta">
+                    </div>
+                    <h3 class="member-name">Riya Kaurav</h3>
+                    <div class="member-role">Full Stack Developer</div>
+                    <div class="member-skills">
+                          <span class="skill-tag">Html,Css,Js</span>
+                        <span class="skill-tag">React.js</span>
+                        <span class="skill-tag">Express.js</span>
+                        <span class="skill-tag">Node.js</span>
+                         <span class="skill-tag">MongoDB</span>
+                           <span class="skill-tag">Mysql</span>
+                    </div>
+                    <div class="member-social">
+                        <a href="#" class="social-link portfolio"><i class="fas fa-user"></i></a>
+                        <a href="https://www.linkedin.com/in/riya-kaurav-23b008329?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-link linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/riya-kaurav" class="social-link github"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <!-- member 3 - Placeholder for future -->
+                <div class="founder-card">
+                    <div class="member-image">
+                         <img src="srushti.jpg" alt="Aryan Gupta">
+                    </div>
+                     
+                    <h3 class="member-name">Srushti Rawal</h3>
+                    <div class="member-role">Full stack Developer</div>
+                    <div class="member-skills">
+                          <span class="skill-tag">Html,Css,Js</span>
+                           <span class="skill-tag">React.js</span>
+                        <span class="skill-tag">NOde.js</span>
+                        <span class="skill-tag">Express.js</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">MYSQL</span>
+
+                    </div>
+                    <div class="member-social">
+                        <a href="https://srushtifr.vercel.app/" class="social-link portfolio"><i class="fas fa-user"></i></a>
+                        <a href="https://www.linkedin.com/in/srushtirawal?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-link linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/sru36" class="social-link github"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                 <!-- member 2 -->
+                <div class="founder-card">
+                  
+                    <div class="member-image">
+                        <img src="priyansh.png" alt="Aryan Gupta">
+                    </div>
+                    <h3 class="member-name">Priyansh Soni</h3>
+                    <div class="member-role">Frontend Developer</div>
+                    <div class="member-skills">
+                          <span class="skill-tag">Html,Css,Js</span>
+                        <span class="skill-tag">React.js</span>
+                         <span class="skill-tag">MongoDB</span>
+                           <span class="skill-tag">Mysql</span>
+                    </div>
+                    <div class="member-social">
+                        <a href="#" class="social-link portfolio"><i class="fas fa-user"></i></a>
+                        <a href="https://www.linkedin.com/in/priyansh00soni?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-link linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/priyansh00soni" class="social-link github"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-hint">
+                <i class="fas fa-arrow-right"></i>
+                <span>Swipe to see more Developer</span>
+            </div>
+            <div class="scroll-indicator" id="founders-indicator">
+                <div class="scroll-dot active"></div>
+                <div class="scroll-dot"></div>
+                <div class="scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web Development Team -->
+    <section id="web-dev" class="scroll-section">
+        <h2 class="section-title">Marketing Team</h2>
+        <p class="section-subtitle">produce powerful marketing videos to elevate your brand.</p>
+        <div class="scroll-container">
+            <div class="horizontal-scroll" id="web-dev-scroll">
+                <!-- Team Member 1 -->
+                <div class="team-card">
+                    <div class="member-image">
+                        <img src="ananya.jpg" alt="Ananya Ojha">
+                    </div>
+                    <h3 class="member-name">Ananya Ojha</h3>
+                    <div class="member-role">Content Writer</div>
+                   
+                    <div class="member-social">
+                        <a href="https://youtube.com/@ananyaojha-r1p?si=OTmy1wX9MPxZfReW" class="social-link portfolio"><i class="fas fa-user"></i></a>
+                        <a href="https://www.linkedin.com/in/ananya-ojha-ab192731a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-link linkedin"><i class="fab fa-linkedin-in"></i></a>
+                      
+                    </div>
+                </div>
+                <!-- Team Member 2 -->
+                <div class="team-card">
+                    <div class="member-image">
+                        <img src="ratnesh.jpg" alt="Web Developer">
+                    </div>
+                    <h3 class="member-name">Ratnesh Pandey</h3>
+                    <div class="member-role">Head of Management</div>
+                    <div class="member-social">
+                       
+                        <a href="https://www.linkedin.com/in/ratnesh-pandey-5b4298378?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-link linkedin"><i class="fab fa-linkedin-in"></i></a>
+                      
+                    </div>
+                </div>
+                <!-- Team Member 3 -->
+                <div class="team-card">
+                    <div class="member-image">
+                        <img src="ansh.jpg" alt="Priyansh Soni">
+                    </div>
+                    <h3 class="member-name">Ansh Dixit</h3>
+                    <div class="member-role">Team Member </div>
+                   
+                    <div class="member-social">
+                       
+                        <a href="https://www.linkedin.com/in/ansh-dixit-3a543033a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-link linkedin"><i class="fab fa-linkedin-in"></i></a>
+                     
+                    </div>
+                </div>
+                <!-- Team Member 4 -->
+                <div class="team-card">
+                    <div class="member-image">
+                        <img src="mohit.jpg" alt="Vivek Jeet Patel">
+                    </div>
+                    <h3 class="member-name">Mohit Sharma</h3>
+                    <div class="member-role">Team Member</div>
+                    <div class="member-social">
+                       
+                        <a href="https://www.linkedin.com/in/mohit-sharma-0972b9304?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-link linkedin"><i class="fab fa-linkedin-in"></i></a>
+                      
+                    </div>
+                </div>
+                <!-- Team Member 5 -->
+                <div class="team-card">
+                    <div class="member-image">
+                        <img src="adarsh.jpg" alt="Ansh Dixit">
+                    </div>
+                    <h3 class="member-name">Adarsh Dubey</h3>
+                    <div class="member-role">Team Member</div>
+                    <div class="member-social">
+                     
+                        <a href="#" class="social-link linkedin"><i class="fab fa-linkedin-in"></i></a>
+                      
+                    </div>
+                </div>
+                <!-- Team Member 6 - New Member -->
+                <div class="team-card">
+                    <div class="member-image">
+                        <img src="mayank2.jpg" alt="Ansh Dixit">
+                    </div>
+                      
+                    <h3 class="member-name">Mayank saini</h3>
+                    <div class="member-role">Team Member</div>
+
+                    <div class="member-social">
+                       
+                        <a href="https://www.linkedin.com/in/mayank-saini-4860a4210?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-link linkedin"><i class="fab fa-linkedin-in"></i></a>
+                       
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-hint">
+                <i class="fas fa-arrow-right"></i>
+                <span>Swipe to see more team members</span>
+            </div>
+            <div class="scroll-indicator" id="web-dev-indicator">
+                <div class="scroll-dot active"></div>
+                <div class="scroll-dot"></div>
+                <div class="scroll-dot"></div>
+                <div class="scroll-dot"></div>
+                <div class="scroll-dot"></div>
+                <div class="scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Analysis Team -->
+    <section id="data-analysis" class="scroll-section">
+        <h2 class="section-title">Data Analysis Team</h2>
+        <p class="section-subtitle">Transforming data into actionable insights</p>
+        <div class="scroll-container">
+            <div class="horizontal-scroll" id="data-scroll">
+                <!-- Team Member 1 -->
+                <div class="team-card">
+                    <div class="member-image">
+                        <img src="aryan.png" alt="Aryan Gupta">
+                    </div>
+                    <h3 class="member-name">Aryan Gupta</h3>
+                    <div class="member-role">Senior Data Analyst</div>
+                    <div class="member-skills">
+                        <span class="skill-tag">Python-libraries</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Statistics</span>
+                           <span class="skill-tag">PowerBI</span>
+                             <span class="skill-tag">Excel</span>
+
+                    </div>
+                    <div class="member-social">
+                        <a href="#" class="social-link portfolio"><i class="fas fa-user"></i></a>
+                        <a href="#" class="social-link linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link github"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <!-- Team Member 2 -->
+                <div class="team-card">
+                    <div class="member-image">
+                        <img src="satyam.jpeg" alt="Aryushi Mishra">
+                    </div>
+                    <h3 class="member-name">Satyam Pandey</h3>
+                    <div class="member-role">Data Analyst</div>
+                    <div class="member-skills">
+                        <span class="skill-tag">Python-libraries</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">PowerBI</span>
+                        <span class="skill-tag">Data Storytelling</span>
+                    </div>
+                    <div class="member-social">
+                        <a href="#" class="social-link portfolio"><i class="fas fa-user"></i></a>
+                        <a href="https://www.linkedin.com/in/satyam-pandey-1ab1902b2?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-link linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link github"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+              
+                </div>
+            </div>
+            <div class="scroll-hint">
+                <i class="fas fa-arrow-right"></i>
+                <span>Swipe to see more team members</span>
+            </div>
+            <div class="scroll-indicator" id="data-indicator">
+                <div class="scroll-dot active"></div>
+                <div class="scroll-dot"></div>
+                <div class="scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Editing Team -->
+    <section id="video-editing" class="scroll-section">
+        <h2 class="section-title">Video Editing Team</h2>
+        <p class="section-subtitle">Crafting visual stories that engage</p>
+        <div class="scroll-container">
+            <div class="horizontal-scroll" id="video-scroll">
+                <!-- Team Member 1 - Placeholder for new member -->
+                <div class="team-card">
+                    <div class="member-image">
+                         <img src="mayanks.png" alt="Aryushi Mishra">
+                    </div>
+                       
+                
+                    <h3 class="member-name">Mayank Sharma</h3>
+                    <div class="member-role">Video Editor</div>
+                    <div class="member-skills">
+                        <span class="skill-tag">Premiere Pro</span>
+                        <span class="skill-tag">After Effects</span>
+                        <span class="skill-tag">Motion Graphics</span>
+                    </div>
+                    <div class="member-social">
+                        <a href="https://drive.google.com/drive/folders/1G07KUmjCAhdAakCAS0B9-iFrrcRnR3MG" class="social-link portfolio"><i class="fas fa-user"></i></a>
+                      
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-hint">
+                <i class="fas fa-arrow-right"></i>
+                <span>Swipe to see more team members</span>
+            </div>
+            <div class="scroll-indicator" id="video-indicator">
+                <div class="scroll-dot active"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Graphic Design Team -->
+    <section id="graphic-design" class="scroll-section">
+        <h2 class="section-title">Graphic Design Team</h2>
+        <p class="section-subtitle">Creating visual identities that make brands unforgettable</p>
+        <div class="scroll-container">
+            <div class="horizontal-scroll" id="design-scroll">
+                <!-- Team Member 1 - Placeholder for new member -->
+                <div class="team-card">
+                    <div class="member-image">
+                         <img src="aakriti.jpg" alt="Aryushi Mishra">
+                    </div>
+                       
+                    <h3 class="member-name">Aakriti Ahirwar</h3>
+                    <div class="member-role">Graphic Designer</div>
+                    <div class="member-skills">
+                        <span class="skill-tag">Photoshop</span>
+                        <span class="skill-tag">Canva</span>
+                        <span class="skill-tag">Figma</span>
+                    </div>
+                    <div class="member-social">
+                        <a href="#" class="social-link portfolio"><i class="fas fa-user"></i></a>
+                        <a href="https://www.linkedin.com/in/aakriti-ahirwar-53bb8b326?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-link linkedin"><i class="fab fa-linkedin-in"></i></a>
+                       
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-hint">
+                <i class="fas fa-arrow-right"></i>
+                <span>Swipe to see more team members</span>
+            </div>
+            <div class="scroll-indicator" id="design-indicator">
+                <div class="scroll-dot active"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <h2 class="section-title">Let's Create Together</h2>
+        <p class="section-subtitle">Ready to transform your digital presence?</p>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email</h3>
+                <p>trezonverse@gmail.com</p>
+            </div>
+           <div class="contact-card">
+    <div class="contact-icon">
+        <i class="fas fa-globe"></i>
+    </div>
+    <h3>Contact Us</h3>
+   
+    
+    <!-- Add this WhatsApp section -->
+    <div class="whatsapp-contact" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--glass-border);">
+        <a href="https://wa.me/919039331280?text=Hello%20Trezonverse%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20connect" 
+           class="whatsapp-link" 
+           target="_blank"
+           style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; color: #25D366; text-decoration: none; font-weight: 500; transition: all 0.3s ease;">
+            <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i>
+            <span>+91 90393 31280</span>
+        </a>
+    </div>
+</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">TREZONVERSE</div>
+        <p>All in one Service Agency</p>
+        <div class="footer-copyright">
+            &copy; 
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            
+            // Animate hamburger icon
+            const spans = menuBtn.querySelectorAll('span');
+            if (mobileMenu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+                mobileMenu.classList.remove('active');
+                const spans = menuBtn.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        // Close menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                const spans = menuBtn.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            });
+        });
+
+        // Initialize all horizontal scroll sections
+        const scrollSections = [
+            { scroll: 'services-scroll', indicator: 'services-indicator' },
+            { scroll: 'founders-scroll', indicator: 'founders-indicator' },
+            { scroll: 'web-dev-scroll', indicator: 'web-dev-indicator' },
+            { scroll: 'data-scroll', indicator: 'data-indicator' },
+            { scroll: 'video-scroll', indicator: 'video-indicator' },
+            { scroll: 'design-scroll', indicator: 'design-indicator' }
+        ];
+
+        // Function to initialize horizontal scrolling for a section
+        function initHorizontalScroll(scrollId, indicatorId) {
+            const scrollContainer = document.getElementById(scrollId);
+            const indicator = document.getElementById(indicatorId);
+            const dots = indicator ? indicator.querySelectorAll('.scroll-dot') : [];
+
+            if (!scrollContainer) return;
+
+            // Calculate and create dots based on number of cards
+            if (dots.length === 0 && indicator) {
+                const cards = scrollContainer.querySelectorAll('.service-card, .founder-card, .team-card');
+                indicator.innerHTML = '';
+                cards.forEach((_, index) => {
+                    const dot = document.createElement('div');
+                    dot.className = `scroll-dot ${index === 0 ? 'active' : ''}`;
+                    indicator.appendChild(dot);
+                });
+            }
+
+            const updatedDots = indicator ? indicator.querySelectorAll('.scroll-dot') : [];
+
+            // Update dots on scroll
+            scrollContainer.addEventListener('scroll', () => {
+                if (updatedDots.length > 0) {
+                    const scrollPercentage = scrollContainer.scrollLeft / (scrollContainer.scrollWidth - scrollContainer.clientWidth);
+                    const activeIndex = Math.round(scrollPercentage * (updatedDots.length - 1));
+                    
+                    updatedDots.forEach((dot, index) => {
+                        dot.classList.toggle('active', index === activeIndex);
+                    });
+                }
+            });
+
+            // Add drag scrolling
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            scrollContainer.addEventListener('mousedown', (e) => {
+                isDown = true;
+                scrollContainer.style.cursor = 'grabbing';
+                startX = e.pageX - scrollContainer.offsetLeft;
+                scrollLeft = scrollContainer.scrollLeft;
+            });
+
+            scrollContainer.addEventListener('mouseleave', () => {
+                isDown = false;
+                scrollContainer.style.cursor = 'grab';
+            });
+
+            scrollContainer.addEventListener('mouseup', () => {
+                isDown = false;
+                scrollContainer.style.cursor = 'grab';
+            });
+
+            scrollContainer.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - scrollContainer.offsetLeft;
+                const walk = (x - startX) * 2;
+                scrollContainer.scrollLeft = scrollLeft - walk;
+            });
+
+            // Touch support for mobile
+            scrollContainer.addEventListener('touchstart', (e) => {
+                isDown = true;
+                startX = e.touches[0].pageX - scrollContainer.offsetLeft;
+                scrollLeft = scrollContainer.scrollLeft;
+            });
+
+            scrollContainer.addEventListener('touchend', () => {
+                isDown = false;
+            });
+
+            scrollContainer.addEventListener('touchmove', (e) => {
+                if (!isDown) return;
+                const x = e.touches[0].pageX - scrollContainer.offsetLeft;
+                const walk = (x - startX) * 2;
+                scrollContainer.scrollLeft = scrollLeft - walk;
+            });
+        }
+
+        // Initialize all scroll sections
+        scrollSections.forEach(section => {
+            initHorizontalScroll(section.scroll, section.indicator);
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for animation
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const offset = window.innerWidth >= 769 ? 70 : 60;
+                    window.scrollTo({
+                        top: targetElement.offsetTop - offset,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            // Add initial animation to hero
+            const hero = document.querySelector('.hero-section');
+            hero.classList.add('animate-in');
+            
+            // Set cursor for all scroll containers
+            document.querySelectorAll('.horizontal-scroll').forEach(container => {
+                container.style.cursor = 'grab';
+            });
+            
+            // Reinitialize scroll sections after images load
+            setTimeout(() => {
+                scrollSections.forEach(section => {
+                    initHorizontalScroll(section.scroll, section.indicator);
+                });
+            }, 500);
+        });
+
+        // Responsive adjustments
+        window.addEventListener('resize', () => {
+            // Reinitialize scroll indicators on resize
+            scrollSections.forEach(section => {
+                const scrollContainer = document.getElementById(section.scroll);
+                const indicator = document.getElementById(section.indicator);
+                
+                if (scrollContainer && indicator) {
+                    const dots = indicator.querySelectorAll('.scroll-dot');
+                    if (dots.length > 0) {
+                        const scrollPercentage = scrollContainer.scrollLeft / (scrollContainer.scrollWidth - scrollContainer.clientWidth);
+                        const activeIndex = Math.round(scrollPercentage * (dots.length - 1));
+                        
+                        dots.forEach((dot, index) => {
+                            dot.classList.toggle('active', index === activeIndex);
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
